@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder illustration of a wool sweater">
+  <defs>
+    <pattern id="dots1" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#211F1C" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#F3E4DC"/>
+  <rect width="800" height="1000" fill="url(#dots1)"/>
+  <circle cx="560" cy="340" r="260" fill="#C1502E" opacity="0.14"/>
+  <text x="56" y="130" font-family="Georgia, serif" font-size="72" fill="#C1502E" opacity="0.22">01</text>
+  <g stroke="#C1502E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+    <path d="M300,470 L300,420 L362,420 L400,462 L438,420 L500,420 L500,470 L562,512 L562,600 L500,568 L500,700 L300,700 L300,568 L238,600 L238,512 Z"/>
+    <path d="M362,420 Q400,410 438,420"/>
+    <path d="M320,540 L480,540"/>
+    <path d="M320,590 L480,590"/>
+    <path d="M320,640 L480,640"/>
+  </g>
+  <rect x="16" y="16" width="768" height="968" fill="none" stroke="#C1502E" stroke-width="2" opacity="0.25"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder illustration of a leather boot">
+  <defs>
+    <pattern id="dots5" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#211F1C" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#E3E8E0"/>
+  <rect width="800" height="1000" fill="url(#dots5)"/>
+  <circle cx="260" cy="700" r="240" fill="#40513B" opacity="0.14"/>
+  <text x="56" y="130" font-family="Georgia, serif" font-size="72" fill="#40513B" opacity="0.22">05</text>
+  <g stroke="#40513B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+    <path d="M340,400 L460,400 L460,560 Q560,580 590,620 Q600,640 600,660 L340,660 Z"/>
+    <path d="M340,660 L340,680 L600,680 L600,660"/>
+    <path d="M360,430 L440,430"/>
+    <path d="M360,470 L440,470"/>
+    <path d="M360,510 L440,510"/>
+    <circle cx="360" cy="430" r="3.5" fill="#40513B"/>
+    <circle cx="440" cy="430" r="3.5" fill="#40513B"/>
+    <circle cx="360" cy="470" r="3.5" fill="#40513B"/>
+    <circle cx="440" cy="470" r="3.5" fill="#40513B"/>
+  </g>
+  <rect x="16" y="16" width="768" height="968" fill="none" stroke="#40513B" stroke-width="2" opacity="0.25"/>
+</svg>

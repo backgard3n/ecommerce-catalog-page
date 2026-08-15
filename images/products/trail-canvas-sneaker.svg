@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder illustration of a canvas sneaker">
+  <defs>
+    <pattern id="dots4" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#211F1C" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#E3E8E0"/>
+  <rect width="800" height="1000" fill="url(#dots4)"/>
+  <circle cx="560" cy="360" r="250" fill="#40513B" opacity="0.14"/>
+  <text x="56" y="130" font-family="Georgia, serif" font-size="72" fill="#40513B" opacity="0.22">04</text>
+  <g stroke="#40513B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+    <path d="M230,600 Q235,545 310,525 Q380,505 450,518 Q510,528 550,565 Q580,590 580,610 L580,635 L230,635 Z"/>
+    <path d="M230,635 L230,655 L580,655 L580,635"/>
+    <path d="M330,535 L360,570"/>
+    <path d="M370,525 L395,565"/>
+    <path d="M410,520 L430,562"/>
+    <path d="M450,522 L465,562"/>
+  </g>
+  <rect x="16" y="16" width="768" height="968" fill="none" stroke="#40513B" stroke-width="2" opacity="0.25"/>
+</svg>

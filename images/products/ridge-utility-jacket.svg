@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder illustration of a utility jacket">
+  <defs>
+    <pattern id="dots3" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#211F1C" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#F3E4DC"/>
+  <rect width="800" height="1000" fill="url(#dots3)"/>
+  <circle cx="560" cy="700" r="250" fill="#C1502E" opacity="0.14"/>
+  <text x="56" y="130" font-family="Georgia, serif" font-size="72" fill="#C1502E" opacity="0.22">03</text>
+  <g stroke="#C1502E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+    <path d="M310,440 L360,400 L400,430 L440,400 L490,440 L490,470 L540,500 L540,600 L490,575 L490,720 L310,720 L310,575 L260,600 L260,500 L310,470 Z"/>
+    <path d="M360,400 L400,470 L400,720"/>
+    <path d="M440,400 L400,470"/>
+    <rect x="330" y="560" width="60" height="46" rx="4"/>
+    <rect x="410" y="560" width="60" height="46" rx="4"/>
+  </g>
+  <rect x="16" y="16" width="768" height="968" fill="none" stroke="#C1502E" stroke-width="2" opacity="0.25"/>
+</svg>

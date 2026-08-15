@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder illustration of a button-down shirt">
+  <defs>
+    <pattern id="dots2" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#211F1C" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#F3E4DC"/>
+  <rect width="800" height="1000" fill="url(#dots2)"/>
+  <circle cx="250" cy="700" r="240" fill="#C1502E" opacity="0.14"/>
+  <text x="56" y="130" font-family="Georgia, serif" font-size="72" fill="#C1502E" opacity="0.22">02</text>
+  <g stroke="#C1502E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+    <path d="M330,450 L370,410 L400,440 L430,410 L470,450 L470,470 L512,492 L512,570 L470,550 L470,700 L330,700 L330,550 L288,570 L288,492 L330,470 Z"/>
+    <path d="M370,410 L390,470 L400,450 L410,470 L430,410"/>
+    <circle cx="400" cy="500" r="4" fill="#C1502E"/>
+    <circle cx="400" cy="550" r="4" fill="#C1502E"/>
+    <circle cx="400" cy="600" r="4" fill="#C1502E"/>
+    <circle cx="400" cy="650" r="4" fill="#C1502E"/>
+  </g>
+  <rect x="16" y="16" width="768" height="968" fill="none" stroke="#C1502E" stroke-width="2" opacity="0.25"/>
+</svg>

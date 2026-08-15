@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder illustration of a ceramic mug">
+  <defs>
+    <pattern id="dots10" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#211F1C" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#F1E6D3"/>
+  <rect width="800" height="1000" fill="url(#dots10)"/>
+  <circle cx="560" cy="640" r="240" fill="#A8792F" opacity="0.14"/>
+  <text x="56" y="130" font-family="Georgia, serif" font-size="72" fill="#A8792F" opacity="0.22">10</text>
+  <g stroke="#A8792F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+    <rect x="330" y="460" width="150" height="190" rx="16"/>
+    <path d="M480,500 Q545,500 545,555 Q545,610 480,610"/>
+    <path d="M355,410 Q365,430 355,450"/>
+    <path d="M400,400 Q410,420 400,440"/>
+  </g>
+  <rect x="16" y="16" width="768" height="968" fill="none" stroke="#A8792F" stroke-width="2" opacity="0.25"/>
+</svg>

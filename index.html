@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field &amp; Form — Product Catalog</title>
+  <meta name="description" content="A curated catalog of modern goods — browse by category, search, and view details. Browsing only, no checkout." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23C1502E'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Georgia,serif' fill='%23F7F3EC' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="./" class="logo" aria-label="Field &amp; Form home">
+        <span class="logo__mark" aria-hidden="true">F&amp;F</span>
+        <span class="logo__text">Field <em>&amp;</em> Form</span>
+      </a>
+
+      <div class="search-field">
+        <svg class="search-field__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="11.2" y1="11.2" x2="15" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input type="search" id="search-input" placeholder="Search the catalog…" aria-label="Search products" autocomplete="off" />
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero__inner">
+      <p class="hero__eyebrow">No. 001 — Standing Collection</p>
+      <h1 class="hero__title">Goods, gathered&nbsp;plainly.</h1>
+      <p class="hero__subtitle">A browsing-only catalog of everyday objects — swap in your own products by editing a single file. No cart, no checkout, just the shelf.</p>
+    </div>
+  </section>
+
+  <div class="toolbar" id="main-content">
+    <div class="toolbar__inner">
+      <nav class="category-pills" id="category-pills" aria-label="Filter by category">
+        <!-- populated by JS -->
+      </nav>
+
+      <div class="toolbar__controls">
+        <label class="sort-field">
+          <span class="sort-field__label">Sort</span>
+          <select id="sort-select" aria-label="Sort products">
+            <option value="name-asc">Name, A–Z</option>
+            <option value="name-desc">Name, Z–A</option>
+            <option value="price-asc">Price, low to high</option>
+            <option value="price-desc">Price, high to low</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <main class="catalog">
+    <p class="catalog__count" id="results-count" role="status" aria-live="polite"></p>
+    <div class="product-grid" id="product-grid">
+      <!-- product cards populated by JS -->
+    </div>
+    <div class="empty-state" id="empty-state" hidden>
+      <p>No products match your search.</p>
+      <button type="button" id="empty-state-reset" class="text-button">Clear filters</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>Field &amp; Form — a static product catalog. Browsing only.</p>
+      <p class="site-footer__muted">Replace this placeholder catalog with your own in <code>data/products.js</code>.</p>
+    </div>
+  </footer>
+
+  <!-- Product detail modal -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <button type="button" class="modal__close" id="modal-close" aria-label="Close product details">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <line x1="2" y1="2" x2="16" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="16" y1="2" x2="2" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="modal__media">
+        <img id="modal-image" src="" alt="" />
+      </div>
+
+      <div class="modal__body">
+        <p class="modal__category" id="modal-category"></p>
+        <h2 class="modal__title" id="modal-title"></h2>
+        <p class="modal__price" id="modal-price"></p>
+        <p class="modal__description" id="modal-description"></p>
+        <ul class="modal__tags" id="modal-tags"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/products.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder illustration of a linen table runner">
+  <defs>
+    <pattern id="dots11" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#211F1C" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#F1E6D3"/>
+  <rect width="800" height="1000" fill="url(#dots11)"/>
+  <circle cx="400" cy="500" r="250" fill="#A8792F" opacity="0.14"/>
+  <text x="56" y="130" font-family="Georgia, serif" font-size="72" fill="#A8792F" opacity="0.22">11</text>
+  <g stroke="#A8792F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+    <rect x="210" y="470" width="380" height="80" rx="4"/>
+    <path d="M210,495 L590,495"/>
+    <path d="M210,525 L590,525"/>
+    <path d="M215,470 L205,450"/>
+    <path d="M215,550 L205,570"/>
+    <path d="M585,470 L595,450"/>
+    <path d="M585,550 L595,570"/>
+  </g>
+  <rect x="16" y="16" width="768" height="968" fill="none" stroke="#A8792F" stroke-width="2" opacity="0.25"/>
+</svg>

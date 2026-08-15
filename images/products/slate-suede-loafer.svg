@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder illustration of a suede loafer">
+  <defs>
+    <pattern id="dots6" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#211F1C" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#E3E8E0"/>
+  <rect width="800" height="1000" fill="url(#dots6)"/>
+  <circle cx="560" cy="640" r="240" fill="#40513B" opacity="0.14"/>
+  <text x="56" y="130" font-family="Georgia, serif" font-size="72" fill="#40513B" opacity="0.22">06</text>
+  <g stroke="#40513B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+    <path d="M240,600 Q250,555 320,545 Q390,535 460,548 Q530,560 570,595 Q590,612 590,625 L590,645 L240,645 Z"/>
+    <path d="M240,645 L240,660 L590,660 L590,645"/>
+    <rect x="360" y="555" width="70" height="24" rx="6"/>
+  </g>
+  <rect x="16" y="16" width="768" height="968" fill="none" stroke="#40513B" stroke-width="2" opacity="0.25"/>
+</svg>

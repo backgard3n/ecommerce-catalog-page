@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder illustration of a wool scarf">
+  <defs>
+    <pattern id="dots9" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#211F1C" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#DEE3EA"/>
+  <rect width="800" height="1000" fill="url(#dots9)"/>
+  <circle cx="250" cy="650" r="240" fill="#2E4057" opacity="0.14"/>
+  <text x="56" y="130" font-family="Georgia, serif" font-size="72" fill="#2E4057" opacity="0.22">09</text>
+  <g stroke="#2E4057" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+    <path d="M220,470 Q300,440 380,470 Q460,500 540,470 Q580,458 600,470"/>
+    <path d="M220,530 Q300,500 380,530 Q460,560 540,530 Q580,518 600,530"/>
+    <path d="M220,590 Q300,560 380,590 Q460,620 540,590 Q580,578 600,590"/>
+    <path d="M225,460 L215,500"/>
+    <path d="M225,530 L215,570"/>
+    <path d="M225,600 L215,640"/>
+  </g>
+  <rect x="16" y="16" width="768" height="968" fill="none" stroke="#2E4057" stroke-width="2" opacity="0.25"/>
+</svg>

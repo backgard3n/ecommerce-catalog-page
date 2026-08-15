@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder illustration of a canvas tote bag">
+  <defs>
+    <pattern id="dots8" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#211F1C" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#DEE3EA"/>
+  <rect width="800" height="1000" fill="url(#dots8)"/>
+  <circle cx="560" cy="360" r="250" fill="#2E4057" opacity="0.14"/>
+  <text x="56" y="130" font-family="Georgia, serif" font-size="72" fill="#2E4057" opacity="0.22">08</text>
+  <g stroke="#2E4057" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+    <path d="M300,500 L500,500 L525,720 L275,720 Z"/>
+    <path d="M335,500 Q335,420 400,420 Q465,420 465,500"/>
+    <path d="M300,560 L500,560"/>
+  </g>
+  <rect x="16" y="16" width="768" height="968" fill="none" stroke="#2E4057" stroke-width="2" opacity="0.25"/>
+</svg>

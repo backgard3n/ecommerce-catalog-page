@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder illustration of a set of three stoneware vases">
+  <defs>
+    <pattern id="dots12" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#211F1C" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#F1E6D3"/>
+  <rect width="800" height="1000" fill="url(#dots12)"/>
+  <circle cx="400" cy="620" r="250" fill="#A8792F" opacity="0.14"/>
+  <text x="56" y="130" font-family="Georgia, serif" font-size="72" fill="#A8792F" opacity="0.22">12</text>
+  <g stroke="#A8792F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88">
+    <path d="M290,560 Q280,600 300,630 L300,680 Q300,700 320,700 L340,700 Q360,700 360,680 L360,630 Q380,600 370,560 L370,530 Q370,510 350,510 L310,510 Q290,510 290,530 Z"/>
+    <path d="M380,470 Q372,510 388,540 L388,680 Q388,700 405,700 L415,700 Q432,700 432,680 L432,540 Q448,510 440,470 L440,450 Q440,435 425,435 L395,435 Q380,435 380,450 Z"/>
+    <path d="M460,600 Q452,630 465,655 L465,680 Q465,700 482,700 L490,700 Q507,700 507,680 L507,655 Q520,630 512,600 L512,585 Q512,572 498,572 L474,572 Q460,572 460,585 Z"/>
+  </g>
+  <rect x="16" y="16" width="768" height="968" fill="none" stroke="#A8792F" stroke-width="2" opacity="0.25"/>
+</svg>
