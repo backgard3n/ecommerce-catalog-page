@@ -1,228 +1,192 @@
-# Field & Form — Product Catalog
+# Field & Form — Product Catalog 🛍️
 
-A modern, static product catalog. Browsing only — no cart, no checkout, no
-payment processing, no backend. It's plain HTML, CSS, and JavaScript, so it
-can be hosted for free on GitHub Pages and edited by hand for as long as you
-want it.
+**A fast, accessible, responsive product catalogue built with plain HTML, CSS and JavaScript: live search, category filters, sorting, shareable product links, and an editorial design system, with zero dependencies and no build step.**
 
+**🔗 Live demo: [backgard3n.github.io/ecommerce-catalog-page](https://backgard3n.github.io/ecommerce-catalog-page/)**
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2020-F7DF1E?logo=javascript&logoColor=black)
 ![No build step](https://img.shields.io/badge/build%20step-none-C1502E)
-
-## What's included
-
-- A responsive grid of product cards (image, name, price, short description)
-- Category filter pills, live search, and sort by name or price
-- A product detail modal with a larger image, full description, and tags
-- 12 placeholder products with hand-drawn placeholder illustrations, so you
-  can see the layout before swapping in your own catalog
-- All product data lives in **one file**: [`data/products.js`](data/products.js)
-
-There is no build step, no package manager, and no framework. Open
-`index.html` in a browser and it works.
-
-## Project structure
-
-```
-.
-├── index.html              Page markup (header, filters, grid, modal)
-├── css/
-│   └── styles.css          All styling (colors, type, layout — edit here to re-theme)
-├── js/
-│   └── app.js               Rendering, filtering, search, sort, modal logic
-├── data/
-│   └── products.js          ⭐ Your product data — the file you'll edit most
-├── images/
-│   └── products/            Product images (placeholder SVGs to start)
-└── README.md
-```
-
-## Viewing it locally
-
-Because product data is loaded from a plain `<script>` tag (not `fetch`),
-you can just **double-click `index.html`** and it will open and work
-correctly in your browser — no local server required.
-
-If you'd rather run a local server (optional), any of these work from the
-project folder:
-
-```bash
-# Python
-python -m http.server 8000
-
-# Node (no install needed)
-npx serve
-```
-
-Then visit `http://localhost:8000` (or whatever port it prints).
+![Dependencies](https://img.shields.io/badge/dependencies-0-40513b)
 
 ---
 
-## Editing your catalog
+## Table of contents
 
-### Adding, editing, or removing a product
-
-Open [`data/products.js`](data/products.js). It defines one array called
-`PRODUCTS`. Each product is an object with these fields:
-
-| Field               | Type              | Notes                                                                 |
-|---------------------|-------------------|------------------------------------------------------------------------|
-| `id`                | number            | Must be unique. Never reuse an id, even if you delete a product.       |
-| `name`              | string            | Shown on the card and in the detail view.                              |
-| `price`             | number            | No currency symbol or commas — e.g. `42.5`, not `"$42.50"`.            |
-| `category`          | string            | Powers the filter pills. New categories show up automatically.         |
-| `image`             | string            | Path to the image, relative to `index.html` (e.g. `images/products/my-item.jpg`). |
-| `shortDescription`  | string            | One short sentence, shown on the product card.                         |
-| `description`       | string            | Longer text, shown in the product detail modal.                        |
-| `tags`              | array of strings  | Shown as labels in the detail view; also matched by search.            |
-
-**To add a product**, copy an existing entry, paste it before the closing
-`];`, give it a new unique `id`, and fill in your own values:
-
-```js
-{
-  id: 13,
-  name: "Your Product Name",
-  price: 49,
-  category: "Accessories",
-  image: "images/products/your-product.jpg",
-  shortDescription: "A short, one-line summary for the card.",
-  description: "A longer description shown when someone opens the product's detail view.",
-  tags: ["material", "style", "made-in-usa"]
-}
-```
-
-Don't forget a comma after the previous entry's closing `}`.
-
-**To edit a product**, change the values on its object directly.
-
-**To remove a product**, delete its whole `{ ... }` object (and the trailing
-comma of the entry before it, if it's now the last one).
-
-**To add a new category**, just type a new value into a product's `category`
-field — a filter pill for it appears automatically, no other changes needed.
-
-Save the file and refresh the page — no build step, no restart.
-
-### Adding your own images
-
-1. Save your images (JPG, PNG, WebP, or SVG all work) into
-   `images/products/`.
-2. Point a product's `image` field at the path, e.g.
-   `"images/products/harbor-wool-sweater.jpg"`.
-
-Tips for best results:
-
-- **Aspect ratio**: cards and the modal are tuned for a **4:5 portrait**
-  crop (e.g. 1000×1250px). Other ratios will still work but get
-  center-cropped (`object-fit: cover`) inside the frame.
-- **File size**: aim under ~300KB per image so the grid stays fast. Export
-  as JPG (~80% quality) or WebP for photos.
-- **Consistency**: similar lighting/background across product photos will
-  make the grid feel cohesive — the placeholder SVGs are deliberately
-  uniform for this reason.
-
-You can delete the placeholder `.svg` files in `images/products/` once
-you've swapped every product over to your own images.
+- [Overview](#overview)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Design system](#design-system)
+- [Accessibility](#accessibility)
+- [Project structure](#project-structure)
+- [Running locally](#running-locally)
+- [Editing the catalogue](#editing-the-catalogue)
+- [Deployment](#deployment)
+- [Design decisions](#design-decisions)
+- [Possible extensions](#possible-extensions)
 
 ---
 
-## Customizing the design
+## Overview
 
-Everything visual is controlled from the top of [`css/styles.css`](css/styles.css)
-via CSS custom properties:
+Field & Form is the browsing side of an online store for a fictional brand selling apparel, footwear, accessories and homeware. It's deliberately **framework-free**, to show what modern, well-structured vanilla JavaScript can do: the entire app is about 280 lines of JS, loads instantly, and runs from a double-clicked `index.html` with no server.
+
+Scope is browsing only: no cart, checkout or backend. All 12 products and their illustrations were created for this project.
+
+---
+
+## Features
+
+| Feature | Details |
+|---|---|
+| **Responsive product grid** | Cards with image, name, price and a one-line description; the layout adapts from phone to wide desktop |
+| **Category filters** | Filter "pills" are **generated automatically** from the data, so adding a product with a new category creates its pill with no code changes |
+| **Live search** | Filters as you type, matching name, category, both descriptions and tags |
+| **Sorting** | Name A–Z / Z–A, price low → high / high → low |
+| **Combined filtering** | Search, category and sort all apply together, with a live result count |
+| **Product detail modal** | Larger image, full description and tags; closes with **Esc**, a backdrop click or the close button |
+| **Shareable deep links** | Opening a product sets the URL to `#product-<id>`, so links open straight to that item |
+| **Empty state** | A friendly "no results" message with a one-click reset when filters match nothing |
+| **Category accent colours** | Each category gets its own accent colour, applied consistently across cards and pills |
+
+---
+
+## How it works
+
+```mermaid
+flowchart LR
+    D["data/products.js<br/>PRODUCTS array"] --> S["state<br/>{ category, query, sort }"]
+    U["User input<br/>pills · search · sort"] --> S
+    S --> F["getVisibleProducts()<br/>filter → search → sort"]
+    F --> R["render()<br/>DocumentFragment → grid"]
+    R --> M["openModal()<br/>+ URL hash"]
+    H["URL #product-id"] --> M
+```
+
+The app uses a small **state → render** pattern, the same idea React is built on, implemented by hand:
+
+1. **Single source of truth.** One `state` object holds the current `category`, `query` and `sort`.
+2. **Events only update state.** Clicking a pill, typing or changing the sort just changes `state` and calls `render()`.
+3. **Pure filtering.** `getVisibleProducts()` derives the visible list from `state` without mutating the catalogue: filter by category, search a combined lowercase "haystack" of every text field, then sort a copy.
+4. **Efficient rendering.** Cards are built into a `DocumentFragment` and inserted in one DOM operation, avoiding a reflow per card.
+5. **Safe output.** Product text is escaped (`escapeHtml`) before being inserted, so data can never inject markup.
+6. **URL as state.** The modal syncs with `location.hash`, and on page load `openModalFromHash()` restores a shared product link.
+
+**Why `products.js` rather than `products.json`?** Loading data with a `<script>` tag instead of `fetch()` means the site also works from `file://`. Anyone can open it by double-clicking, with no local server and no CORS errors.
+
+---
+
+## Design system
+
+Every visual decision lives in CSS custom properties at the top of `css/styles.css`, so re-theming the whole site means changing a handful of values:
 
 ```css
 :root {
-  --color-bg: #f7f3ec;       /* page background */
-  --color-accent: #c1502e;   /* price, active states, links */
-  --cat-apparel: #c1502e;    /* per-category accent colors */
+  --color-bg: #f7f3ec;          /* warm cream background */
+  --color-accent: #c1502e;      /* terracotta: prices, active states, links */
+  --cat-apparel: #c1502e;       /* per-category accents */
   --cat-footwear: #40513b;
   --cat-accessories: #2e4057;
   --cat-home-goods: #a8792f;
-  --font-display: "Fraunces", Georgia, serif;  /* headings, price, logo */
-  --font-body: "Inter", sans-serif;             /* body copy, UI */
+  --font-display: "Fraunces", Georgia, serif;   /* headings, prices, logo */
+  --font-body: "Inter", sans-serif;              /* body copy and UI */
 }
 ```
 
-Change a value and every element using it updates. To rename the site,
-update the `<title>`, the `.logo__text` markup, and the footer text in
-`index.html`.
+- **Typography:** *Fraunces* (an expressive serif) for an editorial, magazine-like feel, paired with *Inter* for crisp, readable UI text.
+- **Palette:** warm cream and terracotta, with an earthy accent per category.
+- **Imagery:** uniform 4:5 portrait illustrations, so the grid reads as one cohesive set.
 
 ---
 
-## Putting this on GitHub
+## Accessibility
 
-### 1. Create a GitHub repo and push this code
+- Every product card is a real `<button>`, so it is keyboard-focusable and announced correctly by screen readers.
+- Filter pills expose their on/off state with `aria-pressed`.
+- The result count is an `aria-live` region, so screen-reader users hear "5 products" as they filter.
+- The modal closes on **Escape**, and **focus returns to the card that opened it**.
+- There are visible focus styles, semantic landmarks (`header`, `main`, `footer`) and alt text on images.
 
-If you don't already have one, [create a new repository on GitHub](https://github.com/new)
-(leave it **empty** — no README, .gitignore, or license, since this project
-already has them). Then, from this project folder:
+---
+
+## Project structure
+
+```text
+ecommerce-catalog-page/
+├── index.html          # Markup: header, filters, grid, modal
+├── css/
+│   └── styles.css      # Design tokens + all styling (~660 lines)
+├── js/
+│   └── app.js          # State, filtering, search, sort, rendering, modal, deep links
+├── data/
+│   └── products.js     # The catalogue: one PRODUCTS array
+└── images/products/    # 12 original SVG product illustrations
+```
+
+---
+
+## Running locally
+
+**Option 1:** double-click `index.html`. That's it.
+
+**Option 2:** serve it locally:
 
 ```bash
-git remote add origin https://github.com/<your-username>/<your-repo-name>.git
-git branch -M main
-git push -u origin main
+python -m http.server 8000      # or: npx serve
 ```
 
-*(This project has already been initialized with `git init` and an initial
-commit — you just need to add your remote and push.)*
-
-### 2. Enable GitHub Pages
-
-1. On GitHub, go to your repository's **Settings** tab.
-2. In the left sidebar, click **Pages**.
-3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
-4. Under **Branch**, select **`main`** and folder **`/ (root)`**, then click **Save**.
-5. Wait a minute or two — GitHub will show a banner with your live URL once it's published.
-
-No GitHub Actions workflow is needed for this project — it's plain
-HTML/CSS/JS with no build step, so the "deploy from a branch" option serves
-the files as-is.
-
-### 3. Your live URL
-
-GitHub Pages will publish your site at:
-
-```
-https://<your-username>.github.io/<your-repo-name>/
-```
-
-For example, if your GitHub username is `jane` and the repo is named
-`field-and-form`, the site will be live at
-`https://jane.github.io/field-and-form/`.
-
-### 4. Making future edits
-
-Every time you want to change your catalog:
-
-1. Edit `data/products.js` (or images, or CSS) locally.
-2. Preview by opening `index.html` in your browser.
-3. Commit and push:
-
-   ```bash
-   git add .
-   git commit -m "Update catalog"
-   git push
-   ```
-
-4. GitHub Pages automatically rebuilds and republishes — changes usually go
-   live within a minute or two at your same URL. No extra steps required.
+Then visit `http://localhost:8000`.
 
 ---
 
-## Accessibility & browser support
+## Editing the catalogue
 
-- Filter pills, search, and sort are all keyboard- and screen-reader-friendly
-  (`aria-pressed`, `aria-live` result counts, focus is returned to the
-  triggering card when the modal closes).
-- The modal traps focus visually and closes on **Escape**, backdrop click,
-  or the close button. Opening a product updates the URL (`#product-<id>`)
-  so a link to a specific product can be shared and will open directly to
-  that item.
-- Works in all modern evergreen browsers (Chrome, Firefox, Safari, Edge).
+All product data is in [`data/products.js`](data/products.js):
 
-## License
+```js
+{
+  id: 13,                                   // unique, never reused
+  name: "Harbor Wool Sweater",
+  price: 89,                                // plain number, no currency symbol
+  category: "Apparel",                      // a new value creates a new filter pill
+  image: "images/products/harbor-wool-sweater.svg",
+  shortDescription: "One line for the card.",
+  description: "Longer text for the detail view.",
+  tags: ["wool", "knitwear"]                // shown in the modal and searchable
+}
+```
 
-The code in this repository is yours to use and modify freely. The
-placeholder illustrations in `images/products/` are original vector art
-created for this template — replace them with your own product photography
-whenever you're ready.
+Save the file and refresh the page. There's nothing to rebuild. Images look best at a **4:5 portrait** ratio (e.g. 1000 × 1250 px) and under about 300 KB.
+
+---
+
+## Deployment
+
+The site is hosted on **GitHub Pages** straight from the `main` branch. Because there's no build step, Pages serves the files exactly as they are in the repo, and every push to `main` is live within a minute or two.
+
+---
+
+## Design decisions
+
+| Decision | Reasoning |
+|---|---|
+| **No framework** | 12 products don't need React; vanilla JS keeps the page tiny, fast and dependency-free |
+| **Data in one file** | A non-developer can update the catalogue without touching any logic |
+| **Derived categories** | Filters can never drift out of sync with the products |
+| **Hash-based deep links** | Shareable product URLs on static hosting, with no server-side routing |
+| **CSS custom properties** | One place to re-brand everything |
+
+---
+
+## Possible extensions
+
+- A cart with `localStorage` persistence
+- Price-range and multi-category filters
+- Data loaded from a headless CMS or a JSON API
+- Lazy-loaded responsive images (`srcset`)
+- Automated accessibility checks (axe) in CI
+
+---
+
+**Author:** [Jack Jardine](https://www.linkedin.com/in/jackjardine/), Software Engineering student at the University of Glasgow
